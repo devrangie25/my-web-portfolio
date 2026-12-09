@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import RevealOnScroll from '~/components/shared/RevealOnScroll.vue'
+
 defineProps<{
   eyebrow: string
   title: string
@@ -8,12 +10,13 @@ defineProps<{
 </script>
 
 <template>
-  <div
-    :class="[
-      'mb-12 max-w-2xl space-y-4 md:mb-16',
-      align === 'center' ? 'mx-auto text-center' : 'text-left',
-    ]"
-  >
+  <RevealOnScroll>
+    <div
+      :class="[
+        'mb-12 max-w-2xl space-y-4 md:mb-16',
+        align === 'center' ? 'mx-auto text-center' : 'text-left',
+      ]"
+    >
     <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
       {{ eyebrow }}
     </p>
@@ -26,5 +29,6 @@ defineProps<{
     >
       {{ description }}
     </p>
-  </div>
+    </div>
+  </RevealOnScroll>
 </template>

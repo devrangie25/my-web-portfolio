@@ -65,11 +65,13 @@ const canToggleMore = computed(() => {
         </RevealOnScroll>
       </div>
 
-      <div v-if="canToggleMore" class="mt-10 text-center">
-        <Button variant="secondary" @click="showAll = !showAll">
-          {{ showAll ? 'Show fewer projects' : 'View all projects' }}
-        </Button>
-      </div>
+      <RevealOnScroll v-if="canToggleMore" :delay="120">
+        <div class="mt-10 text-center">
+          <Button variant="secondary" @click="showAll = !showAll">
+            {{ showAll ? 'Show fewer projects' : 'View all projects' }}
+          </Button>
+        </div>
+      </RevealOnScroll>
     </div>
   </section>
 </template>

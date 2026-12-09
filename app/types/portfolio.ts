@@ -23,6 +23,8 @@ export interface Profile {
   email: string
   cvPath: string
   image: string
+  heroImage: string
+  aboutImage: string
   specialties: string[]
 }
 

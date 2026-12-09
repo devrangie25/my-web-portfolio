@@ -91,17 +91,14 @@ useHeroAnimation(heroRef)
       </div>
 
       <div data-hero-animate class="relative mx-auto w-full max-w-md lg:max-w-none">
-        <div class="relative overflow-hidden rounded-2xl border border-border bg-card p-3 shadow-card">
-          <div class="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-          <img
-            :src="profile.image"
-            :alt="`Portrait placeholder for ${profile.name}`"
-            width="480"
-            height="560"
-            class="aspect-[4/5] w-full rounded-xl object-cover"
-            fetchpriority="high"
-          >
-        </div>
+        <img
+          :src="profile.heroImage"
+          :alt="`Portrait of ${profile.name}`"
+          width="935"
+          height="580"
+          class="aspect-[4/5] w-full rounded-2xl object-cover object-top"
+          fetchpriority="high"
+        >
         <div
           class="absolute -bottom-4 -left-4 hidden rounded-xl border border-border bg-card px-4 py-3 text-xs text-muted-foreground shadow-card md:block"
         >

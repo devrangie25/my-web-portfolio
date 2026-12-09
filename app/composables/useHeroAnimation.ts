@@ -6,9 +6,23 @@ export function useHeroAnimation(containerRef: Ref<HTMLElement | null>) {
 
   onMounted(() => {
     const root = containerRef.value
-    if (!root || prefersReducedMotion.value) return
+    if (!root) return
 
     const targets = root.querySelectorAll('[data-hero-animate]')
+    const accent = root.querySelector('[data-hero-accent]')
+
+    if (prefersReducedMotion.value) {
+      targets.forEach((el) => {
+        ;(el as HTMLElement).style.opacity = '1'
+        ;(el as HTMLElement).style.transform = 'none'
+      })
+      if (accent) {
+        ;(accent as HTMLElement).style.opacity = '1'
+        ;(accent as HTMLElement).style.transform = 'none'
+      }
+      return
+    }
+
     if (!targets.length) return
 
     animate(targets, {
@@ -19,7 +33,6 @@ export function useHeroAnimation(containerRef: Ref<HTMLElement | null>) {
       ease: 'out(4)',
     })
 
-    const accent = root.querySelector('[data-hero-accent]')
     if (accent) {
       animate(accent, {
         scale: [0.92, 1],

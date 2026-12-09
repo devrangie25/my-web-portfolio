@@ -150,4 +150,22 @@
   .font-display {
     font-family: var(--font-display);
   }
+
+  [data-hero-animate] {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  [data-hero-accent] {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-hero-animate],
+    [data-hero-accent] {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }

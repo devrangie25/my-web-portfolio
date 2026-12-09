@@ -4,12 +4,6 @@ import { profile } from '~/data/profile'
 import RevealOnScroll from '~/components/shared/RevealOnScroll.vue'
 import SectionHeading from '~/components/shared/SectionHeading.vue'
 
-const philosophyRef = ref<HTMLElement | null>(null)
-const { revealElement } = useScrollReveal()
-
-onMounted(() => {
-  revealElement(philosophyRef.value, 120)
-})
 </script>
 
 <template>
@@ -23,13 +17,19 @@ onMounted(() => {
 
       <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:items-start">
         <RevealOnScroll>
-          <div class="relative">
-            <img
-              :src="profile.image"
-              :alt="`About ${profile.name}`"
-              class="w-full max-w-md rounded-2xl border border-border object-cover shadow-card"
-              loading="lazy"
+          <div class="relative mx-auto w-full max-w-md lg:mx-0">
+            <div
+              class="aspect-square w-full overflow-hidden rounded-3xl border-4 border-background bg-muted shadow-card ring-2 ring-primary/30 sm:max-w-md lg:max-w-none"
             >
+              <img
+                :src="profile.aboutImage"
+                :alt="`Portrait of ${profile.name}`"
+                width="520"
+                height="520"
+                class="size-full object-cover object-center"
+                loading="lazy"
+              >
+            </div>
             <div class="absolute -bottom-5 right-4 max-w-[220px] rounded-xl border border-border bg-background p-4 text-sm shadow-card">
               <p class="font-medium text-foreground">
                 Focus
@@ -48,10 +48,7 @@ onMounted(() => {
             </p>
           </RevealOnScroll>
           <RevealOnScroll :delay="120">
-            <blockquote
-              ref="philosophyRef"
-              class="border-l-2 border-primary pl-5 text-foreground"
-            >
+            <blockquote class="border-l-2 border-primary pl-5 text-foreground">
               "{{ profile.philosophy }}"
             </blockquote>
           </RevealOnScroll>

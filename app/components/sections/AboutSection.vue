@@ -68,7 +68,12 @@ onMounted(() => {
           </RevealOnScroll>
           <RevealOnScroll :delay="200">
             <div class="flex flex-wrap gap-3 pt-2">
-              <Button as="a" :href="profile.cvPath" variant="secondary" download>
+              <Button
+                as="a"
+                :href="profile.cvPath"
+                variant="secondary"
+                :download="`${profile.name.replace(/\s+/g, '-')}-Sample-CV.pdf`"
+              >
                 <Download class="size-4" />
                 Download CV
               </Button>

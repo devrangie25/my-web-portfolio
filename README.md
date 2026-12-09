@@ -43,6 +43,7 @@ If a dev server is already running on port 3000, stop it or run `npx nuxt dev --
 | `npm run preview` | Preview production build locally |
 | `npm run typecheck` | Vue + TypeScript check (`vue-tsc` via Nuxt) |
 | `npm run generate` | Static site generation (when applicable) |
+| `npm run generate:cv` | Regenerate `public/files/sample-cv.pdf` from `app/data/` (run after you change profile, experience, skills, or projects) |
 | `npm run postinstall` | Generate Nuxt types (`nuxt prepare`) |
 
 ## Customize content
@@ -60,7 +61,13 @@ Edit files under `app/data/`:
 | `app/data/testimonials.ts` | Testimonials; set `showTestimonials` to `false` to hide |
 | `app/data/social.ts` | Social URLs |
 
-Replace assets in `public/images/` and `public/files/sample-cv.pdf`.
+Replace assets in `public/images/`. Regenerate the sample CV after editing portfolio data:
+
+```bash
+npm run generate:cv
+```
+
+This writes `public/files/sample-cv.pdf` from the same content in `app/data/`.
 
 ## Contact form
 

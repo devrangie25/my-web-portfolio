@@ -2,6 +2,10 @@
   "name": "my-web-portfolio",
   "type": "module",
   "private": true,
+  "description": "Personal developer portfolio (Nuxt 4, Vue 3, TypeScript)",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",

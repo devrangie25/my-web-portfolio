@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Project } from '~/types/portfolio'
-import { ArrowUpRight, Github } from '@lucide/vue'
+import { ArrowUpRight } from '@lucide/vue'
 
 defineProps<{
   project: Project
@@ -57,7 +57,7 @@ defineProps<{
           <ArrowUpRight class="size-4" />
         </Button>
         <Button :as="'a'" :href="project.sourceUrl" variant="secondary" size="sm">
-          <Github class="size-4" />
+          <Icon name="simple-icons:github" class="size-4" />
           Source
         </Button>
       </div>

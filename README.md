@@ -1,17 +1,27 @@
 # My Web Portfolio
 
-A modern personal developer portfolio built with **Nuxt 3+**, **Vue 3**, **TypeScript**, **Tailwind CSS**, **shadcn-vue**, **Lucide**, and **Anime.js**.
+A modern personal developer portfolio built with **[Nuxt 4](https://nuxt.com/)**, **Vue 3**, **TypeScript**, **Tailwind CSS**, **shadcn-vue**, **Lucide**, and **Anime.js**.
 
-All content is driven by centralized files in `data/` so you can swap dummy copy, projects, and links without touching layout code.
+Application source lives under the Nuxt 4 [`app/` directory](https://nuxt.com/docs/4.x/guide/directory-structure/app): routes, components, composables, and content. The `~` alias resolves to `app/`.
+
+All copy and portfolio entries are centralized in `app/data/` so you can replace dummy content without touching layout code.
+
+## Requirements
+
+- **Node.js** 20.x or newer (recommended for Nuxt 4)
+- **npm** 10+
 
 ## Stack
 
-- [Nuxt](https://nuxt.com/)
-- [Tailwind CSS v4](https://tailwindcss.com/)
-- [shadcn-vue](https://www.shadcn-vue.com/) via `shadcn-nuxt`
-- [@nuxt/icon](https://nuxt.com/modules/icon) (Simple Icons + Lucide)
-- [Anime.js](https://animejs.com/) for motion (respects `prefers-reduced-motion`)
-- [Vercel](https://vercel.com/) deployment preset (`nitro.preset: 'vercel'`)
+| Tool | Version (see `package.json`) |
+| --- | --- |
+| Nuxt | 4.x (`nuxt`) |
+| Vue | 3.x |
+| Tailwind CSS | 4.x via `@tailwindcss/vite` |
+| shadcn-vue | `shadcn-nuxt` module |
+| Icons | `@nuxt/icon` (Simple Icons + Lucide) |
+| Motion | Anime.js 5 |
+| Deploy | Nitro `vercel` preset |
 
 ## Getting started
 
@@ -22,6 +32,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+If a dev server is already running on port 3000, stop it or run `npx nuxt dev --takeover`.
+
 ## Scripts
 
 | Command | Description |
@@ -29,33 +41,30 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run dev` | Start development server |
 | `npm run build` | Production build |
 | `npm run preview` | Preview production build locally |
-| `npm run generate` | Static generate (if needed) |
-| `npm run postinstall` | Prepare Nuxt types (`nuxt prepare`) |
-
-Run type checking:
-
-```bash
-npx nuxt typecheck
-```
+| `npm run typecheck` | Vue + TypeScript check (`vue-tsc` via Nuxt) |
+| `npm run generate` | Static site generation (when applicable) |
+| `npm run postinstall` | Generate Nuxt types (`nuxt prepare`) |
 
 ## Customize content
 
-Edit these files:
+Edit files under `app/data/`:
 
-- `data/profile.ts` — name, bio, location, email, CV path, image
-- `data/navigation.ts` — header/footer links
-- `data/skills.ts` — skill categories and icons
-- `data/projects.ts` — portfolio items
-- `data/experiences.ts` — work history
-- `data/clients.ts` — sample client strip
-- `data/testimonials.ts` — set `showTestimonials` to `false` to hide
-- `data/social.ts` — social URLs
+| File | Purpose |
+| --- | --- |
+| `app/data/profile.ts` | Name, bio, location, email, CV path, image |
+| `app/data/navigation.ts` | Header/footer links |
+| `app/data/skills.ts` | Skill categories and icons |
+| `app/data/projects.ts` | Portfolio items |
+| `app/data/experiences.ts` | Work history |
+| `app/data/clients.ts` | Sample client strip |
+| `app/data/testimonials.ts` | Testimonials; set `showTestimonials` to `false` to hide |
+| `app/data/social.ts` | Social URLs |
 
-Replace images under `public/images/` and `public/files/sample-cv.pdf`.
+Replace assets in `public/images/` and `public/files/sample-cv.pdf`.
 
 ## Contact form
 
-`composables/useContactForm.ts` validates on the client only. Connect your API when ready:
+`app/composables/useContactForm.ts` validates on the client only. Connect your API when ready:
 
 ```ts
 await $fetch('/api/contact', { method: 'POST', body: form })
@@ -63,25 +72,30 @@ await $fetch('/api/contact', { method: 'POST', body: form })
 
 ## Deploy to Vercel
 
-1. Push this repository to GitHub (`devrangie25/my-web-portfolio`).
-2. Import the repo in [Vercel](https://vercel.com/new).
-3. Framework preset: **Nuxt** (defaults are usually correct).
-4. Build command: `npm run build` — Output: Nuxt/Vercel integration handles Nitro output.
-5. Deploy.
+1. Push to GitHub: `devrangie25/my-web-portfolio`.
+2. [Import the repository](https://vercel.com/new) on Vercel.
+3. Framework preset: **Nuxt** (build command `npm run build`; output is handled by Nitro).
+4. Deploy.
 
-No environment variables are required for the static demo frontend.
+No environment variables are required for this frontend demo.
 
-## Project structure
+## Project structure (Nuxt 4)
 
-```
-components/
-  layout/     # Header, footer
-  sections/   # Page sections
-  shared/     # Reusable blocks
-  ui/         # shadcn-style primitives
-composables/  # Scroll spy, animations, form
-data/         # Portfolio content
-types/        # Shared TypeScript types
+```text
+my-web-portfolio/
+├── app/
+│   ├── app.vue              # Root shell
+│   ├── assets/css/          # Global styles (Tailwind)
+│   ├── components/          # layout, sections, shared, ui
+│   ├── composables/
+│   ├── data/
+│   ├── layouts/
+│   ├── lib/                 # cn(), button variants
+│   ├── pages/               # File-based routes
+│   └── types/
+├── public/                  # Static files
+├── nuxt.config.ts
+└── package.json
 ```
 
 ## License

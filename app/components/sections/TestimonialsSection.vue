@@ -8,7 +8,7 @@ import { animate } from 'animejs'
 const activeIndex = ref(0)
 const slideRef = ref<HTMLElement | null>(null)
 
-const active = computed(() => testimonials[activeIndex.value])
+const active = computed(() => testimonials[activeIndex.value] ?? testimonials[0]!)
 
 function go(delta: number) {
   const next = (activeIndex.value + delta + testimonials.length) % testimonials.length

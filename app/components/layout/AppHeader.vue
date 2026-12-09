@@ -60,7 +60,8 @@ onBeforeUnmount(() => {
         </a>
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1 sm:gap-2">
+        <SharedThemeToggle />
         <Button
           as="a"
           href="#contact"
@@ -127,6 +128,10 @@ onBeforeUnmount(() => {
           </a>
         </nav>
         <div class="mt-auto space-y-4 pt-8">
+          <div class="flex items-center justify-between rounded-lg border border-border px-3 py-2">
+            <span class="text-sm text-muted-foreground">Appearance</span>
+            <SharedThemeToggle />
+          </div>
           <Button as="a" href="#contact" class="w-full" @click="closeMobile">
             Let's Talk
           </Button>

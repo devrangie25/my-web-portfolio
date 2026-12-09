@@ -8,7 +8,13 @@ export default defineNuxtConfig({
   },
   devtools: { enabled: true },
 
-  modules: ['@nuxt/fonts', '@nuxt/icon', 'shadcn-nuxt'],
+  modules: ['@nuxtjs/color-mode', '@nuxt/fonts', '@nuxt/icon', 'shadcn-nuxt'],
+
+  colorMode: {
+    classSuffix: '',
+    preference: 'system',
+    fallback: 'dark',
+  },
 
   css: ['~/assets/css/main.css'],
 

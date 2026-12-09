@@ -29,6 +29,7 @@
   },
   "devDependencies": {
     "@nuxt/icon": "^2.6.4",
+    "@nuxtjs/color-mode": "^4.2.0",
     "@tailwindcss/vite": "^4.3.5",
     "shadcn-nuxt": "^0.10.4",
     "tailwindcss": "^4.3.5",
